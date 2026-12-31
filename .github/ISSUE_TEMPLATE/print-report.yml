@@ -1,0 +1,39 @@
+name: Print report
+description: You printed a part. Tell us how it went, good or bad.
+title: "Print report: "
+labels: ["print report"]
+body:
+  - type: input
+    id: file
+    attributes:
+      label: Which file?
+      placeholder: cad/hub-plate-10-roller-curved.3mf
+    validations:
+      required: true
+  - type: input
+    id: printer
+    attributes:
+      label: Printer and filament
+      placeholder: Bambu P1S, PLA Basic / TPU 95A
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Slicer settings
+      description: Layer height, walls, infill, orientation, supports.
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Printed and fitted
+        - Printed, needed rework to fit
+        - Printed but unusable
+        - Failed during the print
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What happened? Photos welcome.

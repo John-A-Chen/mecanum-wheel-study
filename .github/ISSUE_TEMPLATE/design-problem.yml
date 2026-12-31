@@ -1,0 +1,31 @@
+name: Design problem
+description: Something in the CAD or the geometry is wrong.
+title: "Design: "
+labels: ["design"]
+body:
+  - type: input
+    id: part
+    attributes:
+      label: Which part?
+      placeholder: hub-plate-10-roller-curved
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of problem
+      options:
+        - Fit or tolerance
+        - Clearance (e.g. tabs touching the floor)
+        - Strength
+        - Roller geometry or coverage
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: What's wrong, and how do you know?
+      description: A measurement, screenshot or calculator result helps.
+    validations:
+      required: true
