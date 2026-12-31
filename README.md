@@ -1,101 +1,76 @@
-# MecanumWheelStudy  
-An open-source exploration of low-cost, 3D-printable mecanum wheels designed to make omnidirectional robotics more accessible to students, hobbyists and educators.
+# MecanumWheelStudy
 
----
+**A 3D-printable mecanum wheel you can resize and repair: printed hub plates, printed rollers and plain M3 hardware.**
 
-## Overview  
-Mecanum wheels are extremely useful for robotics projects—allowing holonomic movement, fine control, and tight manoeuvring.  
-But they are also **ridiculously expensive** for beginners.  
-My friends bought a set of four for about **$90 AUD**, and when I took the same subject earlier I couldn’t afford them at all.
+![The wheel, from CAD to first print](images/demo.gif)
 
-This project exists because these mechanisms **shouldn’t be locked behind high prices**.  
-So this repository documents an attempt to design, model and refine a **fully open-source, tolerance-aware, 3D-printable mecanum wheel** that anyone can manufacture.
+[Geometry calculator (try it in your browser)](https://john-a-chen.github.io/projects/mecanum-geometry.html) · [Findings so far](docs/findings.md) · [Project page](https://john-a-chen.github.io/projects/mecanum-wheel-study.html)
 
-Everything here is experimental and iterative, with the long-term goal of making a robust, reproducible design that anyone can print.
+> **Status: in progress.** The hubs print cleanly; the rollers don't yet. Nothing here has been driven on a robot or load-tested. See [docs/findings.md](docs/findings.md) for what's known and what isn't.
 
----
+## Why
 
-## Project Goals  
-- Create an open-source mecanum wheel design that is affordable and reproducible  
-- Provide proper tolerances for FDM printing (no mystery dimensions)  
-- Explore wheel geometry, roller angles, hub strength and print orientation  
-- Study how roller shape affects friction, smoothness, and holonomic performance  
-- Eventually release proper slicer settings or a MakerWorld profile for plug-and-play printing  
-- Make mecanum wheels accessible to students who can’t justify expensive commercial sets  
+When I took the subject that used mecanum wheels, I couldn't afford a set. My friends later paid about AUD 90 for four. Wheels are cheaper now, but you still can't pick the size, fix a broken roller, or see how the geometry works. This repo is the open version: the CAD, the maths and the print results, good and bad.
 
----
+## Get it
 
-## Motivation  
-Commercial mecanum wheels are:  
-- overpriced  
-- opaque in design  
-- inconsistent in quality  
+[Download the repo as a ZIP](https://github.com/John-A-Chen/MechanumWheelStudy/archive/refs/heads/main.zip), or:
 
-There’s no reason the fundamentals of these wheels should be hidden or locked behind proprietary designs.  
-By open-sourcing the models, students can:  
-- learn how the geometry works  
-- modify designs for assignments  
-- repair broken rollers easily  
-- scale wheel sizes up or down  
-- improve the design with community contributions  
-
-Robotics should be something everyone can participate in—not something limited by budget.
-
----
-
-## Features  
-- Parametric CAD (solid modelled from scratch)  
-- Roller housings with adjustable tolerances  
-- Robust hub design suited for hobby motors  
-- Approximated 45° roller geometry for omnidirectional movement  
-- 3D-printer-friendly dimensions and part separation  
-- Designed for iterative testing and educational use  
-
-More refinements will be added as real-world testing continues.
-
----
-
-## CAD + Printing  
-All CAD is produced in SolidWorks.  
-STL files are included (or will be added as designs stabilise).  
-Print tolerance information will be included soon.
-
-Planned additions:  
-- MakerWorld link for ready-to-use print profiles  
-- Recommended infill, supports and filament types  
-- Strength-tested assembly versions  
-- Better roller pin designs  
-
----
-## Repository Structure  
+```sh
+git clone https://github.com/John-A-Chen/MechanumWheelStudy.git
 ```
 
-/cad            SolidWorks source files
-/print          File exports for printing
-/docs           Notes and references
-README.md       Documentation
+Then open the files you need:
+
+| You want to | Open |
+| --- | --- |
+| Print the latest hub | `cad/hub-plate-10-roller-curved.3mf` (Bambu Studio) or `.STEP` |
+| Print a roller | `cad/roller-31mm-arc.STEP` |
+| Edit the design | `cad/*.SLDPRT` and `cad/*.SLDASM` (SolidWorks 2025) |
+| Size a wheel of your own | the [geometry calculator](https://john-a-chen.github.io/projects/mecanum-geometry.html) |
+
+The `print/` folder holds older v1 exports, which are kept for history.
+
+## The wheel
+
+| | |
+| --- | --- |
+| Diameter | 84.4 mm |
+| Rollers | 8 or 10 at 45°, 15 mm across, on M3 axles |
+| Hub | Two 2.5 mm printed plates with bent-up tabs, clamped by 4 × M3 on a 40 mm PCD |
+| Drive | 15 mm square bore |
+| Printer | Bambu P1S: PLA hubs; TPU recommended for the rollers |
+
+Hardware per wheel (10 rollers):
+- 10 × M3 × 45 partly threaded socket cap screws, class 8.8. The roller should ride on the smooth shank, not the thread.
+- 10 × M3 nylock nuts.
+- 20 × M3 washers.
+- 4 × M3 hub bolts with nylock nuts.
+
+Estimated cost: about A$4.70 per wheel with bulk fasteners. The full BOM and the load check are in [docs/findings.md](docs/findings.md).
+
+## Repository layout
 
 ```
+cad/      SolidWorks parts and assemblies, plus STEP and 3MF exports
+print/    older print exports (v1)
+images/   renders, sketches and print photos
+docs/     findings: geometry, print results, load check, BOM
+```
 
+## Roadmap
 
----
+- [ ] Rollers that print cleanly (orientation, TPU settings)
+- [ ] Choose between 8 and 10 rollers
+- [ ] Reshape the hub tabs so full-length rollers clear the floor
+- [ ] FEA at the 6 kg design load
+- [ ] Test chassis and a first strafe on a real floor
+- [ ] A MakerWorld page with print profiles
 
-## Why This Matters  
-Mecanum wheels open up a world of robotics possibilities: strafing, diagonal motion, precision alignment, full holonomic control.  
-They’re powerful tools—but the price barrier stops many students from ever trying them.
+## Contributing
 
-By making an open-source version with tolerances and full documentation, this project aims to give every student the chance to experiment with omnidirectional drive systems without breaking the bank.
+Print reports are the most useful thing you can send, including failed prints. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
----
+## Licence
 
-## Future Work  
-- Print testing with different tolerances  
-- Strength testing under load  
-- Improved roller axle mechanism  
-- Modular wheel sizes  
-- Assembly guides  
-- Video demonstrations  
-- Fusion 360 parametric versions  
-- ROS2 kinematic models (maybe)  
-
----
+[MIT](LICENSE). Use it, change it, sell robots with it.
